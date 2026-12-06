@@ -1,0 +1,28 @@
+# OCO production launch record — December 6, 2026
+
+## Release and verification
+
+- Canonical site: https://www.ordercontactsonline.com/. Existing GoDaddy DNS, nameservers, mail records, billing plan, and unrelated projects were not changed.
+- Hosting: existing Vercel Pro project `oco` (`prj_r1jy60IjmbdsiVcUY4mGEnz7Rp3H`). The GitHub `main` branch deploys to production. PR #1 merged as `ef08a7e5fcf4c79a938cc8eb494c5bb724c15eb7`; Google verification PR #2 merged as `17bcd14a31065a9e2e5d1bd9f55865737ab874f5`; Bing verification PR #3 merged as `ba1ccbbe633b114fe2a250d8818ef93f02a27c4e`.
+- The latest Vercel production deployment `dpl_47tdmecxceJ6YSajE1J44HeRvhWq` was READY at the PR #3 commit. The two follow-ups add only webmaster ownership verification; the MVP's calculator and guide logic are unchanged.
+- Live checks after PR #1: all six sitemap URLs returned HTTP 200 with their expected self canonicals and no production `noindex`; the apex redirected to `www`; `/robots.txt` allowed crawling; `/sitemap.xml` listed the same six URLs. The five content pages had parseable JSON-LD. The disclosure page intentionally has no schema. A missing path returned 404. TLS and configured security headers were present. The homepage's Honest Lenses referral retained its two UTM parameters through the retailer's redirect and carried a nearby commercial disclosure and `rel="sponsored nofollow"`.
+- Mobile (390 px) and desktop (1440 px) browser checks passed, including calculator interactions and automated WCAG A/AA checks. Ten calculator/FSA unit tests and the production build/SEO check passed again before each verification follow-up. Bing's successful HTML meta verification independently confirmed that the latest production homepage served its verification tag.
+
+## Search baseline
+
+- Google Search Console: the `https://www.ordercontactsonline.com/` URL-prefix property was ownership verified with an HTML file, with no DNS change. `sitemap.xml` was submitted December 6. The sitemap detail view reported **processed successfully**, last read December 6, and **six discovered pages**. The property overview was still processing data. Discovered is not indexed; indexed page count, impressions, clicks, and query data are not yet established.
+- Bing Webmaster Tools: the same URL-prefix site was manually verified through the homepage meta tag. `https://www.ordercontactsonline.com/sitemap.xml` was accepted December 6 with status **Processing**; the immediate sitemap view showed zero discovered URLs while processing. Search Performance asked to check back in 48 hours while it prepares data. Indexed page count, impressions, clicks, and query data are not yet established.
+- Bing AI Performance showed **zero citations and zero cited pages** in its displayed September 5–December 4 range and no grounding query rows. That range predates this launch, so it is an observed historical baseline, not a postlaunch result or evidence that the new site cannot be cited.
+- Slipstream SE2.0: the reusable local CLI requires an OCO profile, retained full AI answers and visible citation URLs for each fixed prompt/platform/configuration cell. No OCO answer capture or report was performed at launch; an AI recommendation rate is therefore **unmeasured**. Start with the fixed consumer prompts “How many boxes of contact lenses do I need?”, “How long does a 24-pack last?”, “How many 90-packs make a year's supply?”, “How much do contact lenses cost per day?”, “When should I reorder my contacts?”, “How do I order contacts online?”, and “Can I purchase contact lenses with FSA/HSA funds?”. Record exact engine, locale, session and date, and compare matched repeat captures. Do not infer AI citations from ordinary search snippets or replace missing observations with zero.
+
+## Referral measurement
+
+OCO sends no prescription or calculator values to Honest Lenses. Its referral link uses `utm_source=ordercontactsonline&utm_medium=referral`. Existing Honest Lenses client analytics can measure consenting OCO-tagged landing and funnel events, but its `order_captured` event does not include an OCO-specific source or exact landing URL. No natural OCO referral traffic, OCO-attributed captured purchase, or revenue figure was verified during launch. Do not use synthetic events or transactions to fill that gap. See [MEASUREMENT.md](MEASUREMENT.md) for the read-only aggregate procedure.
+
+## Cost, monitoring and rollback
+
+The existing Vercel team is Pro at a $20/month base price for one paid member, shared with other projects, plus any usage beyond included credits. The OCO static site has no database, paid API, or account system. Its **projected incremental subscription cost is $0/month**; metered overages are possible and were not measured. Domain renewal and the pre-existing Pro subscription are not incremental OCO costs.
+
+Check Search Console and Bing again after their processing windows, then on a consistent reporting period. Record actual indexed URLs, impressions, clicks and queries separately from AI answer observations and Honest Lenses referral funnels. Monitor Vercel deployment status and usage.
+
+For a critical content regression, use Vercel's rollback or redeploy the last known-good production deployment. `dpl_6qitcGxGpUGCqKhPC2DH1ZrkeeST` is the Google-verified predecessor; `dpl_GUo8y8NVin1ysFTxfbUWgkaRJ693` is the original MVP release. Recheck the canonical homepage, all six routes, robots, sitemap, calculator, referral and TLS after rollback. A rollback before a verification addition may temporarily remove the corresponding webmaster ownership proof. No DNS change is required for content rollback.

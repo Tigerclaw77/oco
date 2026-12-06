@@ -1,6 +1,6 @@
 # Launch measurement and referral checks
 
-Status: procedures only. No traffic, indexing, conversion, or AI-search result is claimed before measurement.
+Status: production measurement procedures. The observed launch baseline is in [PRODUCTION-2026-12-06.md](PRODUCTION-2026-12-06.md). Sitemap processing and AI citation observations do not establish indexed pages, referral purchases, or revenue.
 
 ## Referral attribution
 

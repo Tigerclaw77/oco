@@ -1,6 +1,6 @@
 # OrderContactsOnline launch runbook
 
-Status: preparation only. Public DNS, production deployment, paid plans, and production infrastructure require separate approval. PR #1 must remain unmerged while Vercel automatically deploys `main` to production.
+Status: historical prelaunch plan. The owner selected the existing Vercel Pro project and authorized production deployment on December 6, 2026. PR #1 and the search verification follow-ups are merged. The current production record and rollback path are in [PRODUCTION-2026-12-06.md](PRODUCTION-2026-12-06.md). The Netlify and Cloudflare steps below are superseded and must not be used for this launch.
 
 ## Current state, checked December 6, 2026
 
