@@ -1,6 +1,6 @@
 # OrderContactsOnline launch runbook
 
-Status: preparation only. This document authorizes no DNS change, merge, public deployment, paid plan change, or production infrastructure change.
+Status: preparation only. Public DNS, production deployment, paid plans, and production infrastructure require separate approval. PR #1 must remain unmerged while Vercel automatically deploys `main` to production.
 
 ## Current state, checked December 6, 2026
 
@@ -26,9 +26,17 @@ Status: preparation only. This document authorizes no DNS change, merge, public 
 4. Keep the existing Vercel deployment and DNS records intact during preview testing. Do not publish the custom domain yet.
 5. Build from the approved commit. Run `npm ci`, `npm test`, `npm run build`, `npm audit --audit-level=low`, and browser checks against the preview URL. Verify all six sitemap URLs, `robots.txt`, canonical URLs, JSON-LD, security headers, 404 status, mobile layout, calculator, and referral destination.
 
+## Staging preview
+
+1. Sign in to a Netlify Free account. Confirm the project is on **Free** (300 credits/month, hard stop, no auto recharge) before creating the project. Do not add a payment method or select a paid plan.
+2. Create a project without connecting the production domain. For a manual draft deploy, run `npm ci`, `npm run build:staging`, then `npx --yes netlify-cli deploy --dir=dist` after linking the CLI to the new project. Do **not** use `--prod`.
+3. Inspect the returned draft URL. Verify `X-Robots-Tag: noindex, nofollow` on HTML responses and `User-agent: *` / `Disallow: /` in `/robots.txt`. The staging build changes only `dist/`; `npm run build` restores the indexable production artifact.
+4. Check all pages and calculators at the draft URL in mobile and desktop browsers. Check headers, canonical URLs, JSON-LD, sitemap, redirects, 404, and the Honest Lenses referral destination. A canonical URL pointing to the future public domain is expected on staging; the noindex response is the indexing control.
+5. Keep the draft URL separate from the eventual production `.netlify.app` URL. Netlify's automatic noindex header does not cover the newest branch deploy, so do not rely on that behavior alone.
+
 ## Netlify Free production cutover (requires approval)
 
-1. Create a Netlify project from the approved GitHub commit using `npm run build` and `dist`. Set the production branch to the reviewed branch or merge only after explicit approval. First inspect its default `.netlify.app` URL, certificates, security headers, 404 response, and all routes.
+1. Create a production artifact from the approved GitHub commit using `npm run build` and `dist`. Do not merge PR #1 while Vercel deploys `main` automatically. First inspect the Netlify default URL, certificates, security headers, 404 response, and all routes.
 2. Add both `www.ordercontactsonline.com` and `ordercontactsonline.com` to the project. Set `www` as primary so the apex redirects to the canonical host. Wait until Netlify reports custom-domain and TLS readiness before changing traffic.
 3. At GoDaddy, change only the existing apex A and `www` CNAME to the targets Netlify shows for this project. As of the cited Netlify documentation, the standard-network apex fallback A target is `75.2.60.5` and `www` points to `{site-name}.netlify.app`; confirm current targets in the project before applying. Leave NS, MX, TXT, SRV, and all other records untouched.
 4. Confirm the apex redirects to `https://www.ordercontactsonline.com/`; check TLS, `/robots.txt`, `/sitemap.xml`, every page, structured data, referral link, and a mobile calculation from multiple resolvers. Monitor for at least 48 hours. Only then consider detaching OCO from Vercel, separately approved.
