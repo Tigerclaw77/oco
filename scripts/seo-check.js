@@ -31,4 +31,7 @@ assert.deepEqual([...listed].sort(),[...urls].sort(),"sitemap differs from pages
 const robots=readFileSync(join(root,"robots.txt"),"utf8");
 assert(robots.includes("User-agent: *")&&robots.includes("Allow: /")&&robots.includes("Sitemap:"));
 assert(!robots.includes("Disallow: /"));
+assert(readFileSync(join(root,"404.html"),"utf8").includes('name="robots" content="noindex"'));
+const headers=readFileSync(join(root,"_headers"),"utf8");
+assert(headers.includes("X-Content-Type-Options: nosniff")&&headers.includes("X-Frame-Options: DENY"));
 console.log("SEO checks passed: "+files.length+" unique pages, canonical URLs, JSON-LD, links, sitemap, robots.");

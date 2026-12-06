@@ -17,6 +17,8 @@ export function lensesNeeded(schedule, horizon, daysPerWeek = 7, start = "") {
   if (!Number.isInteger(horizon) || horizon < 1 || !Number.isInteger(daysPerWeek) || daysPerWeek < 1 || daysPerWeek > 7) throw new Error("Choose a valid planning period and wear frequency.");
   if (schedule === "daily") return Math.ceil(horizon * daysPerWeek / 7);
   if (schedule === "biweekly") return Math.ceil(horizon / 14);
+  if (schedule === "fourweek") return Math.ceil(horizon / 28);
+  if (schedule === "thirtyday") return Math.ceil(horizon / 30);
   if (schedule === "monthly") {
     if (!start) return Math.ceil(horizon * 12 / 365);
     const end = addDays(start, horizon);
@@ -42,6 +44,8 @@ export function calculatePlan({schedule, horizon, daysPerWeek, odPack, osPack, o
     const capacity = samePrescription ? Math.floor(totalBoxes * odPack / 2) : Math.min(odBoxes * odPack, osBoxes * osPack);
     if (schedule === "daily") depletion = addDays(start, Math.floor(capacity * 7 / daysPerWeek));
     if (schedule === "biweekly") depletion = addDays(start, capacity * 14);
+    if (schedule === "fourweek") depletion = addDays(start, capacity * 28);
+    if (schedule === "thirtyday") depletion = addDays(start, capacity * 30);
     if (schedule === "monthly") depletion = addMonths(start, capacity);
     reorder = addDays(depletion, -leadDays);
   }
@@ -86,11 +90,11 @@ if (form) {
       set("od-detail", plan.needed + " lenses needed ÷ " + odPack + " per box");
       set("os-detail", plan.needed + " lenses needed ÷ " + osPack + " per box");
       set("purchase-cost", plan.totalCost === null ? "Add both box prices for cost" : money(plan.totalCost) + " estimated purchase");
-      set("cost-detail", plan.totalCost === null ? "" : "Purchased boxes average " + money(plan.costPerCalendarDay) + " per calendar day" + (daysPerWeek < 7 ? " or " + money(plan.costPerWearDay) + " per estimated worn day" : "") + " over this planning period, before tax, shipping, rebates, or insurance.");
+      set("cost-detail", plan.totalCost === null ? "" : "Purchased boxes average " + money(plan.costPerCalendarDay) + " per calendar day" + (daysPerWeek < 7 ? " or " + money(plan.costPerWearDay) + " per estimated worn day" : "") + " over this planning period, before tax, shipping, rebates, insurance, or reusable-lens care supplies.");
       set("reorder-detail", !start ? "Add a first day of supply to estimate your reorder date." : "Estimated earliest eye to run out: " + dateLabel(plan.depletion) + ". Reorder by about " + dateLabel(plan.reorder) + " with your chosen lead time.");
       set("assumptions", (samePrescription ? "*Eye counts show what each eye would need if bought separately. The total pools identical prescribed lenses, which can reduce the purchase by one box. " : "") + (schedule === "daily"
         ? "Daily use is rounded up from " + daysPerWeek + " worn days per week. The run-out date uses an average weekly pace; actual wear days can shift it."
-        : (schedule === "monthly" ? "Monthly replacements are counted by calendar month from the first day of supply." : "Two-week replacements are counted every 14 calendar days.") + " Wearing fewer days does not extend the prescribed replacement interval."));
+        : (schedule === "monthly" ? "Calendar-month replacements are counted from the first day of supply." : schedule === "fourweek" ? "Four-week replacements are counted every 28 calendar days." : schedule === "thirtyday" ? "Thirty-day replacements are counted every 30 calendar days." : "Two-week replacements are counted every 14 calendar days.") + " Wearing fewer days does not extend the prescribed replacement interval."));
       results.hidden = false;
       results.scrollIntoView({behavior: "smooth", block: "start"});
     } catch (e) { error.textContent = e.message; error.hidden = false; }

@@ -31,6 +31,14 @@ test("monthly replacement stays calendar-based with edge dates",()=>{
   assert.equal(lensesNeeded("monthly",365,1,"2024-01-31"),12);
   assert.equal(calculatePlan({...base,schedule:"monthly",daysPerWeek:1,odPack:6,osPack:6}).totalBoxes,4);
 });
+test("four-week and 30-day schedules do not borrow calendar-month counts",()=>{
+  assert.equal(lensesNeeded("fourweek",365,1),14);
+  assert.equal(lensesNeeded("thirtyday",365,1),13);
+  assert.equal(calculatePlan({...base,schedule:"fourweek",odPack:6,osPack:6}).totalBoxes,6);
+  assert.equal(calculatePlan({...base,schedule:"thirtyday",odPack:6,osPack:6}).totalBoxes,6);
+  const plan=calculatePlan({...base,schedule:"fourweek",odPack:6,osPack:6,start:"2026-01-01"});
+  assert.equal(plan.depletion,"2027-05-20");
+});
 test("purchase cost and reorder date use whole boxes",()=>{
   const p=calculatePlan({...base,odPrice:75,osPrice:80,start:"2026-01-01",leadDays:14});
   assert.equal(p.totalCost,775);

@@ -38,6 +38,12 @@ try {
     await page.locator("#os-pack").fill("6");
     await page.getByRole("button",{name:/Calculate my plan/}).click();
     assert.match(await page.locator("#total-boxes").innerText(),/10 boxes/);
+    await page.getByLabel("Every 4 weeks").check();
+    await page.getByRole("button",{name:/Calculate my plan/}).click();
+    assert.match(await page.locator("#total-boxes").innerText(),/6 boxes/);
+    await page.getByLabel("Every 30 days").check();
+    await page.getByRole("button",{name:/Calculate my plan/}).click();
+    assert.match(await page.locator("#total-boxes").innerText(),/4 boxes/);
     await context.close();
   }
   const guideContext=await browser.newContext();

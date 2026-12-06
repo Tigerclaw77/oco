@@ -4,7 +4,7 @@ const root = resolve(import.meta.dirname, "..");
 const dist = join(root, "dist");
 rmSync(dist, {recursive:true, force:true});
 mkdirSync(dist);
-for (const name of ["index.html","styles.css","calculator.js","fsa.js","robots.txt","sitemap.xml","guides","disclosure"]) cpSync(join(root,name),join(dist,name),{recursive:true});
+for (const name of ["index.html","404.html","_headers","styles.css","calculator.js","fsa.js","robots.txt","sitemap.xml","guides","disclosure"]) cpSync(join(root,name),join(dist,name),{recursive:true});
 const pages = [];
 function walk(dir) {for (const item of readdirSync(dir)) {const path=join(dir,item);if(statSync(path).isDirectory()) walk(path);else if(item==="index.html") pages.push(path);}}
 walk(dist);
