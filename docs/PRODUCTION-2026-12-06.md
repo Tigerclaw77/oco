@@ -19,6 +19,8 @@
 
 OCO sends no prescription or calculator values to Honest Lenses. Its referral link uses `utm_source=ordercontactsonline&utm_medium=referral`. Existing Honest Lenses client analytics can measure consenting OCO-tagged landing and funnel events, but its `order_captured` event does not include an OCO-specific source or exact landing URL. No natural OCO referral traffic, OCO-attributed captured purchase, or revenue figure was verified during launch. Do not use synthetic events or transactions to fill that gap. See [MEASUREMENT.md](MEASUREMENT.md) for the read-only aggregate procedure.
 
+**Postlaunch attribution update, December 6:** Honest Lenses PR #30 later added a fixed OCO label to checkout Stripe metadata and deduplicated captured-order events. It merged as `c6b07d6fafb8515cc2a18293f4c3f51d48ee9c24` and reached canonical production READY. This does not change the launch-time observation above. The initial live read-only Stripe cohort check found no qualifying OCO-labeled captured PaymentIntents as of 19:03:19 UTC; it does not establish zero sales or zero referral traffic. See [ATTRIBUTION-BASELINE-2026-12-06.md](ATTRIBUTION-BASELINE-2026-12-06.md) and the updated [MEASUREMENT.md](MEASUREMENT.md).
+
 ## Cost, monitoring and rollback
 
 The existing Vercel team is Pro at a $20/month base price for one paid member, shared with other projects, plus any usage beyond included credits. The OCO static site has no database, paid API, or account system. Its **projected incremental subscription cost is $0/month**; metered overages are possible and were not measured. Domain renewal and the pre-existing Pro subscription are not incremental OCO costs.
